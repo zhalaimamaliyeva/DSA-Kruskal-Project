@@ -322,11 +322,13 @@ document.querySelectorAll("[contenteditable]").forEach(el => {
 });
 ["pyCode", "pyIn", "pyOut"].forEach(id => {
   const t = $(id);
+  const saved = store.get(id);
 
-  if (id !== "pyCode") {
-    t.value = store.get(id);
-    t.oninput = () => store.set(id, t.value);
+  if (saved) {
+    t.value = saved;
   }
+
+  t.oninput = () => store.set(id, t.value);
 });
 // Small syntax highlighter for Python (comments, strings, keywords, numbers).
 function highlight(src) {
